@@ -9,32 +9,36 @@
 <style>
 
 *{
+    margin:0;
+    padding:0;
     box-sizing:border-box;
 }
 
 body{
-    margin:0;
     font-family:"Yu Gothic","Hiragino Sans",sans-serif;
-    background:#f5f7fb;
+    background:#f4f6f9;
     color:#333;
-    line-height:1.7;
+    line-height:1.8;
 }
 
+/* ヘッダー */
+
 header{
-    background:#003366;
-    color:#fff;
+    background:#002b5c;
+    color:white;
     text-align:center;
     padding:25px;
 }
 
 header h1{
-    margin:0;
     font-size:2rem;
 }
 
 header p{
-    margin-top:8px;
+    opacity:.9;
 }
+
+/* ヒーロー画像 */
 
 .hero{
     position:relative;
@@ -42,32 +46,33 @@ header p{
 
 .hero img{
     width:100%;
-    height:420px;
+    height:450px;
     object-fit:cover;
     display:block;
 }
 
 .hero-text{
     position:absolute;
-    bottom:30px;
     left:50%;
-    transform:translateX(-50%);
-    background:rgba(0,0,0,0.55);
-    color:#fff;
-    padding:15px 25px;
-    border-radius:8px;
+    top:50%;
+    transform:translate(-50%,-50%);
     text-align:center;
+    color:white;
+    background:rgba(0,0,0,.45);
+    padding:20px 35px;
+    border-radius:10px;
 }
 
 .hero-text h2{
-    margin:0;
-    color:#fff;
+    font-size:2rem;
 }
+
+/* ナビ */
 
 nav{
     background:#00509e;
-    text-align:center;
     padding:12px;
+    text-align:center;
 }
 
 nav a{
@@ -77,6 +82,8 @@ nav a{
     font-weight:bold;
 }
 
+/* 共通 */
+
 .container{
     width:90%;
     max-width:1200px;
@@ -85,23 +92,25 @@ nav a{
 
 .section{
     background:white;
-    margin-bottom:25px;
     border-radius:10px;
+    margin-bottom:25px;
     padding:25px;
-    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+    box-shadow:0 2px 6px rgba(0,0,0,.08);
 }
 
 .section h2{
     border-left:5px solid #00509e;
     padding-left:10px;
-    margin-top:0;
+    margin-bottom:20px;
 }
 
+/* 新着情報 */
+
 .news-box{
-    max-height:320px;
-    overflow-y:auto;
     border:1px solid #ddd;
     border-radius:8px;
+    max-height:320px;
+    overflow-y:auto;
 }
 
 .news-item{
@@ -116,9 +125,10 @@ nav a{
 .news-date{
     color:#00509e;
     font-weight:bold;
-    display:inline-block;
-    width:110px;
+    margin-right:10px;
 }
+
+/* カード */
 
 .card-grid{
     display:grid;
@@ -127,15 +137,15 @@ nav a{
 }
 
 .card{
-    background:#fafafa;
     border:1px solid #ddd;
     border-radius:10px;
     padding:20px;
+    background:#fafafa;
 }
 
 .card h3{
-    margin-top:0;
-    color:#003366;
+    color:#003f7d;
+    margin-bottom:10px;
 }
 
 .links{
@@ -151,42 +161,142 @@ nav a{
     text-decoration:none;
     padding:8px 12px;
     border-radius:5px;
-    font-size:0.9rem;
+    font-size:.9rem;
 }
 
 .links a:hover{
-    background:#003d7a;
+    background:#003f7d;
 }
 
-.schedule-table{
+/* 年間予定 */
+
+.schedule{
     width:100%;
     border-collapse:collapse;
 }
 
-.schedule-table th,
-.schedule-table td{
+.schedule th,
+.schedule td{
     border:1px solid #ddd;
     padding:10px;
 }
 
-.schedule-table th{
-    background:#f0f4fa;
+.schedule th{
+    background:#eef4fb;
 }
 
+/* フッター */
+
 footer{
-    background:#003366;
+    background:#002b5c;
     color:white;
     text-align:center;
     padding:30px;
-    margin-top:30px;
 }
+
+/* スマホ */
 
 @media(max-width:768px){
 
     .hero img{
-        height:260px;
+        height:250px;
     }
 
     .hero-text{
         width:90%;
-        padding
+    }
+
+    .hero-text h2{
+        font-size:1.2rem;
+    }
+
+    nav a{
+        display:block;
+        margin:8px 0;
+    }
+
+    .news-date{
+        display:block;
+        margin-bottom:5px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>一般社団法人 沖縄県空手道連盟</h1>
+    <p>Okinawa Karate Federation</p>
+</header>
+
+<section class="hero">
+    <img src="https://images.unsplash.com/photo-1522252234503-e356532cafd5?auto=format&fit=crop&w=1600&q=80" alt="沖縄空手会館">
+
+    <div class="hero-text">
+        <h2>沖縄が誇る空手文化を未来へ</h2>
+        <p>伝統を守り、次世代へつなぐ</p>
+    </div>
+</section>
+
+<nav>
+    <a href="#news">新着情報</a>
+    <a href="#tournament">大会情報</a>
+    <a href="#schedule">年間予定</a>
+</nav>
+
+<div class="container">
+
+<section id="news" class="section">
+
+<h2>新着情報</h2>
+
+<div class="news-box">
+
+<div class="news-item"><span class="news-date">2026.12.12</span>ホームページを開設しました。</div>
+
+<div class="news-item"><span class="news-date">2026.12.10</span>春季大会要項を掲載しました。</div>
+
+<div class="news-item"><span class="news-date">2026.12.08</span>春季大会申込用紙を掲載しました。</div>
+
+<div class="news-item"><span class="news-date">2026.11.25</span>新人大会結果を掲載しました。</div>
+
+<div class="news-item"><span class="news-date">2026.11.15</span>選手権大会結果を掲載しました。</div>
+
+<div class="news-item"><span class="news-date">2026.10.20</span>新人大会組合せを掲載しました。</div>
+
+<div class="news-item"><span class="news-date">2026.10.01</span>新人大会要項を掲載しました。</div>
+
+</div>
+
+</section>
+
+<section id="tournament" class="section">
+
+<h2>大会情報</h2>
+
+<div class="card-grid">
+
+<div class="card">
+<h3>春季大会</h3>
+<p>日時：2027年1月25日</p>
+<p>会場：沖縄空手会館</p>
+
+<div class="links">
+<a href="#">要項</a>
+<a href="#">申込用紙</a>
+<a href="#">大会結果</a>
+</div>
+</div>
+
+<div class="card">
+<h3>県総体</h3>
+<p>日時：2027年5月31日</p>
+<p>会場：沖縄空手会館</p>
+
+<div class="links">
+<a href="#">要項</a>
+<a href="#">申込用紙</a>
+<a
