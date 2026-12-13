@@ -77,7 +77,7 @@ header p{
     margin-top:8px;
 }
 
-/* ナビ */
+/* メニュー */
 
 nav{
     background:#00509e;
@@ -112,10 +112,289 @@ nav a{
     border-left:5px solid #00509e;
     padding-left:10px;
     margin-bottom:20px;
+    color:#002b5c;
 }
 
 /* 新着情報 */
 
 .news-box{
     border:1px solid #ddd;
-    border-radius:
+    border-radius:8px;
+    max-height:220px;
+    overflow-y:auto;
+}
+
+.news-item{
+    padding:12px;
+    border-bottom:1px solid #eee;
+}
+
+.news-item:last-child{
+    border-bottom:none;
+}
+
+.news-date{
+    color:#00509e;
+    font-weight:bold;
+    margin-right:10px;
+}
+
+/* 大会情報 */
+
+.card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.card{
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:20px;
+    background:#fafafa;
+}
+
+.card h3{
+    color:#003f7d;
+    margin-bottom:10px;
+}
+
+.links{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+
+.disabled{
+    background:#9a9a9a;
+    color:white;
+    padding:8px 12px;
+    border-radius:5px;
+    font-size:.9rem;
+}
+
+/* 年間予定 */
+
+.schedule{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.schedule th,
+.schedule td{
+    border:1px solid #ddd;
+    padding:10px;
+}
+
+.schedule th{
+    background:#eef4fb;
+}
+
+/* フッター */
+
+footer{
+    background:#002b5c;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+/* スマホ */
+
+@media(max-width:768px){
+
+    header{
+        padding:25px 15px;
+    }
+
+    header h1{
+        font-size:1.5rem;
+    }
+
+    header p{
+        font-size:1rem;
+        letter-spacing:1px;
+    }
+
+    .hero img{
+        height:250px;
+    }
+
+    .hero-text{
+        width:90%;
+        padding:15px;
+    }
+
+    .hero-text h2{
+        font-size:1.4rem;
+    }
+
+    .hero-text p{
+        font-size:0.9rem;
+    }
+
+    nav a{
+        display:block;
+        margin:8px 0;
+    }
+
+    .news-date{
+        display:block;
+        margin-bottom:5px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>（一社）沖縄県空手道連盟</h1>
+    <p>ジュニア強化委員会</p>
+</header>
+
+<section class="hero">
+    <img src="karatekaikan_1980x860_color_1400x.avif" alt="沖縄空手会館">
+
+    <div class="hero-text">
+        <h2>沖縄の誇り 空手文化を未来へ</h2>
+        <p>伝統を守り、次世代へつなぐ</p>
+    </div>
+</section>
+
+<nav>
+    <a href="#news">新着情報</a>
+    <a href="#tournament">大会情報</a>
+    <a href="#training">強化練習</a>
+    <a href="#schedule">年間予定</a>
+    <a href="#committee">ジュニア強化委員</a>
+    <a href="#contact">お問い合わせ</a>
+</nav>
+
+<div class="container">
+
+<section id="news" class="section">
+<h2>新着情報</h2>
+
+<div class="news-box">
+<div class="news-item"><span class="news-date">2026.12.12</span>ホームページを開設しました。</div>
+<div class="news-item"><span class="news-date">2026.12.10</span>大会要項を掲載しました。</div>
+<div class="news-item"><span class="news-date">2026.12.08</span>大会申込用紙を掲載しました。</div>
+<div class="news-item"><span class="news-date">2026.11.25</span>大会結果を掲載しました。</div>
+<div class="news-item"><span class="news-date">2026.11.15</span>大会結果を掲載しました。</div>
+<div class="news-item"><span class="news-date">2026.10.20</span>大会組合せを掲載しました。</div>
+<div class="news-item"><span class="news-date">2026.10.01</span>大会要項を掲載しました。</div>
+</div>
+
+</section>
+
+<section id="tournament" class="section">
+
+<h2>大会情報</h2>
+
+<div class="card-grid">
+
+<div class="card">
+<h3>県少年少女空手道大会</h3>
+
+<div class="links">
+<span class="disabled">要項（準備中）</span>
+<span class="disabled">申込用紙（準備中）</span>
+<span class="disabled">大会結果（準備中）</span>
+</div>
+
+</div>
+
+<div class="card">
+<h3>県少年少女空手道選抜大会</h3>
+
+<div class="links">
+<span class="disabled">要項（準備中）</span>
+<span class="disabled">申込用紙（準備中）</span>
+<span class="disabled">大会結果（準備中）</span>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="training" class="section">
+
+<h2>強化練習</h2>
+
+<p>
+強化練習の日程・会場・持参物等について掲載します。
+</p>
+
+</section>
+
+<section id="schedule" class="section">
+
+<h2>年間予定</h2>
+
+<table class="schedule">
+
+<tr>
+<th>月</th>
+<th>主な行事</th>
+</tr>
+
+<tr><td>4月</td><td>県少年少女空手道大会</td></tr>
+<tr><td>5月</td><td>強化練習会</td></tr>
+<tr><td>6月</td><td>強化練習会</td></tr>
+<tr><td>7月</td><td>九州ブロック予選</td></tr>
+<tr><td>8月</td><td>全国中学生空手道大会</td></tr>
+<tr><td>9月</td><td>強化練習会</td></tr>
+<tr><td>10月</td><td>県少年少女空手道選抜大会</td></tr>
+<tr><td>11月</td><td>強化練習会</td></tr>
+<tr><td>12月</td><td>強化練習会</td></tr>
+<tr><td>1月</td><td>強化練習会</td></tr>
+<tr><td>2月</td><td>強化練習会</td></tr>
+<tr><td>3月</td><td>年度まとめ</td></tr>
+
+</table>
+
+</section>
+
+<section id="committee" class="section">
+
+<h2>ジュニア強化委員</h2>
+
+<p>委員長</p>
+<p>副委員長</p>
+<p>委員</p>
+
+</section>
+
+<section id="contact" class="section">
+
+<h2>お問い合わせ</h2>
+
+<p>（一社）沖縄県空手道連盟ジュニア強化委員会</p>
+
+<p>
+<a href="mailto:okf.kyouka@gmail.com">
+okf.kyouka@gmail.com
+</a>
+</p>
+
+</section>
+
+</div>
+
+<footer>
+
+<p><strong>（一社）沖縄県空手道連盟 ジュニア強化委員会</strong></p>
+
+<p>沖縄の空手文化の継承と発展を目指して</p>
+
+<p>© Okinawa Karate Federation</p>
+
+</footer>
+
+</body>
+</html>
