@@ -15,10 +15,33 @@ body{
 }
 
 header{
-    background:#002b5c;
+    background:linear-gradient(
+        135deg,
+        #002b5c,
+        #00509e
+    );
+
     color:white;
     text-align:center;
-    padding:35px 20px;
+    padding:40px 20px;
+}
+
+.logo{
+    width:240px;
+    max-width:90%;
+    margin-bottom:20px;
+    background:white;
+    border-radius:15px;
+    padding:10px;
+}
+
+header h1{
+    font-size:2rem;
+    margin-bottom:10px;
+}
+
+header p{
+    color:#dbe7ff;
 }
 
 header h1{
@@ -39,13 +62,19 @@ header h1{
 }
 
 .year{
-    margin-bottom:30px;
+    background:white;
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:20px;
+    border-top:5px solid #00509e;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
 }
 
 .year h3{
     color:#002b5c;
     border-left:5px solid #00509e;
     padding-left:10px;
+    margin-top:0;
 }
 
 .year ul{
@@ -89,10 +118,17 @@ footer{
 <body>
 
 <header>
-    <h1>大会アーカイブ</h1>
-    <p>過去の大会要項・組み合わせ・結果</p>
-</header>
 
+    <img src="images/県連ロゴ.png"
+         alt="沖縄県空手道連盟"
+         class="logo">
+
+    <h1>大会アーカイブ</h1>
+
+    <p>過去の大会要項・組み合わせ・大会結果</p>
+
+</header>
+    
 <div class="container">
 
 <div class="section">
