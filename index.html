@@ -652,6 +652,24 @@ okf.kyouka@gmail.com
       title.textContent = item.title || "";
       card.appendChild(title);
 
+      // 日時
+const date = document.createElement("p");
+const dateLabel = document.createElement("strong");
+dateLabel.textContent = "【日時】";
+date.appendChild(dateLabel);
+date.appendChild(document.createElement("br"));
+date.appendChild(document.createTextNode(item.date || "未定"));
+card.appendChild(date);
+
+// 場所
+const place = document.createElement("p");
+const placeLabel = document.createElement("strong");
+placeLabel.textContent = "【場所】";
+place.appendChild(placeLabel);
+place.appendChild(document.createElement("br"));
+place.appendChild(document.createTextNode(item.place || "未定"));
+card.appendChild(place);  
+
       const links = document.createElement("div");
       links.className = "links";
 
