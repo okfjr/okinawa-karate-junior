@@ -309,36 +309,12 @@ footer{
 
 <h2>大会情報</h2>
 
-<div class="card-grid">
-
-<div class="card">
-<h3>県少年少女空手道選手権大会</h3>
-
-<div class="links">
-<span class="disabled">要項（準備中）</span>
-<span class="disabled">申込用紙（準備中）</span>
-<span class="disabled">組み合わせ（準備中）</span>
-<span class="disabled">大会結果（準備中）</span>
-</div>
-
-</div>
-
-<div class="card">
-<h3>県少年少女空手道選抜大会</h3>
-
-<div class="links">
-<span class="disabled">要項（準備中）</span>
-<span class="disabled">申込用紙（準備中）</span>
-<span class="disabled">組み合わせ（準備中）</span>
-<span class="disabled">大会結果（準備中）</span>
-</div>
-
-</div>
-
+<div id="tournament-list" class="card-grid">
+    <p>大会情報を読み込んでいます...</p>
 </div>
 
 </section>
- 
+     
 <section id="training" class="section">
 
 <h2>強化練習</h2>
@@ -642,6 +618,86 @@ okf.kyouka@gmail.com
   script.onerror = function() {
     container.innerHTML =
       '<tr><td colspan="2">年間予定を取得できませんでした。</td></tr>';
+  };
+
+  document.body.appendChild(script);
+
+})();
+</script>
+
+    <script>
+(function () {
+
+  const apiUrl =
+    "https://script.google.com/macros/s/AKfycbzoIrtgNsQaQNbQCxv73a3CIKurUIeG8gnvnSsqgabeiy735y3GAOjU3X4iD7wUg1oQ/exec";
+
+  const container = document.getElementById("tournament-list");
+  const callbackName = "loadTournamentData";
+
+  window[callbackName] = function(data) {
+
+    container.innerHTML = "";
+
+    if (!Array.isArray(data) || data.length === 0) {
+      container.textContent = "現在、大会情報はありません。";
+      return;
+    }
+
+    data.forEach(function(item) {
+
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const title = document.createElement("h3");
+      title.textContent = item.title || "";
+      card.appendChild(title);
+
+      const links = document.createElement("div");
+      links.className = "links";
+
+      const files = [
+        { label: "要項", url: item.pdf },
+        { label: "申込用紙", url: item.entry },
+        { label: "組み合わせ", url: item.draw },
+        { label: "大会結果", url: item.result }
+      ];
+
+      files.forEach(function(file) {
+
+        if (file.url) {
+
+          const link = document.createElement("a");
+          link.href = file.url;
+          link.textContent = file.label;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          links.appendChild(link);
+
+        } else {
+
+          const span = document.createElement("span");
+          span.className = "disabled";
+          span.textContent = file.label + "（準備中）";
+          links.appendChild(span);
+
+        }
+
+      });
+
+      card.appendChild(links);
+      container.appendChild(card);
+
+    });
+
+  };
+
+  const script = document.createElement("script");
+
+  script.src =
+    apiUrl + "?type=tournament&callback=" + callbackName;
+
+  script.onerror = function() {
+    container.textContent = "大会情報を取得できませんでした。";
   };
 
   document.body.appendChild(script);
