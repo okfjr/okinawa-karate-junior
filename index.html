@@ -297,10 +297,12 @@ footer{
 <section id="news" class="section">
 <h2>新着情報</h2>
 
-<div class="news-box">
-<div class="news-item"><span class="news-date">2026.12.24.</span>ホームページをリニューアルしました。</div>
+<div class="news-box" id="news-list">
+    <div class="news-item">
+        新着情報を読み込んでいます...
+    </div>
 </div>
-
+    
 </section>
 
 <section id="tournament" class="section">
@@ -527,6 +529,73 @@ okf.kyouka@gmail.com
     document.body.appendChild(script);
 })();
 </script>
+<script>
+(function () {
 
+  const apiUrl =
+    "https://script.google.com/macros/s/AKfycbzoIrtgNsQaQNbQCxv73a3CIKurUIeG8gnvnSsqgabeiy735y3GAOjU3X4iD7wUg1oQ/exec";
+
+  const container = document.getElementById("news-list");
+
+  const callbackName = "loadNewsData";
+
+  window[callbackName] = function(data) {
+
+    container.innerHTML = "";
+
+    if (!Array.isArray(data) || data.length === 0) {
+      container.textContent = "現在、新着情報はありません。";
+      return;
+    }
+
+    data.forEach(function(item) {
+
+      const row = document.createElement("div");
+      row.className = "news-item";
+
+      const date = document.createElement("span");
+      date.className = "news-date";
+      date.textContent = item.date || "";
+
+      row.appendChild(date);
+
+      if (item.url) {
+
+        const link = document.createElement("a");
+        link.href = item.url;
+        link.textContent = item.text || "";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        row.appendChild(link);
+
+      } else {
+
+        row.appendChild(
+          document.createTextNode(item.text || "")
+        );
+
+      }
+
+      container.appendChild(row);
+
+    });
+
+  };
+
+  const script = document.createElement("script");
+
+  script.src =
+    apiUrl + "?type=news&callback=" + callbackName;
+
+  script.onerror = function() {
+    container.textContent = "新着情報を取得できませんでした。";
+  };
+
+  document.body.appendChild(script);
+
+})();
+</script>
+    
 </body>
 </html>
