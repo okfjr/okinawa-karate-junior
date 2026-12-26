@@ -1,11 +1,16 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>大会アーカイブ</title>
+
+<title>大会アーカイブ | 沖縄県空手道連盟</title>
 
 <style>
+
+/* 全体 */
+
 *{
     box-sizing:border-box;
 }
@@ -18,12 +23,16 @@ body{
     line-height:1.7;
 }
 
+/* ヘッダー */
+
 header{
     background:linear-gradient(135deg,#002b5c,#00509e);
     color:white;
     text-align:center;
     padding:40px 20px;
 }
+
+/* 県連ロゴ */
 
 .logo{
     width:240px;
@@ -44,11 +53,15 @@ header p{
     margin:0;
 }
 
+/* メイン */
+
 .container{
     width:90%;
     max-width:1000px;
     margin:35px auto;
 }
+
+/* 年度 */
 
 .year{
     background:white;
@@ -66,6 +79,8 @@ header p{
     padding-bottom:10px;
     border-bottom:1px solid #ddd;
 }
+
+/* 大会カード */
 
 .tournament{
     background:#f8fafc;
@@ -87,6 +102,8 @@ header p{
     border-left:4px solid #00509e;
 }
 
+/* 日時・場所 */
+
 .info{
     margin:7px 0;
     font-size:0.95rem;
@@ -97,9 +114,13 @@ header p{
     color:#002b5c;
 }
 
+/* 大会結果 */
+
 .result{
     margin-top:18px;
 }
+
+/* PDF掲載済み */
 
 .pdf-button{
     display:inline-block;
@@ -116,215 +137,10 @@ header p{
     background:#003b78;
 }
 
+/* PDF未掲載 */
+
 .pdf-disabled{
     display:inline-block;
     background:#e5e7eb;
     color:#777;
-    padding:9px 22px;
-    border-radius:6px;
-    font-size:0.9rem;
-    font-weight:bold;
-}
-
-.back{
-    text-align:center;
-    margin-top:35px;
-}
-
-.back a{
-    display:inline-block;
-    background:#00509e;
-    color:white;
-    text-decoration:none;
-    padding:12px 28px;
-    border-radius:6px;
-}
-
-footer{
-    margin-top:45px;
-    background:#002b5c;
-    color:white;
-    text-align:center;
-    padding:20px;
-    font-size:0.85rem;
-}
-
-@media(max-width:600px){
-
-    header{
-        padding:30px 15px;
-    }
-
-    .logo{
-        width:180px;
-    }
-
-    header h1{
-        font-size:1.6rem;
-    }
-
-    header p{
-        font-size:0.85rem;
-    }
-
-    .container{
-        width:94%;
-        margin:20px auto;
-    }
-
-    .year{
-        padding:16px;
-    }
-
-    .year h2{
-        font-size:1.3rem;
-    }
-
-    .tournament{
-        padding:16px;
-    }
-
-    .tournament h3{
-        font-size:1rem;
-    }
-
-    .info{
-        font-size:0.9rem;
-    }
-
-    .pdf-button,
-    .pdf-disabled{
-        font-size:0.85rem;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<header>
-    <img src="images/県連ロゴ.png"
-         alt="沖縄県空手道連盟"
-         class="logo">
-
-    <h1>大会アーカイブ</h1>
-    <p>過去の大会結果を年度別にご覧いただけます</p>
-</header>
-
-<main class="container">
-
-<div id="archive-list">
-    <p>大会アーカイブを読み込んでいます...</p>
-</div>
-    
-<div class="back">
-    <a href="index.html">トップページへ戻る</a>
-</div>
-
-</main>
-
-<footer>
-© Okinawa Karate Federation
-</footer>
-<script>
-(function () {
-
-  const apiUrl = "https://script.google.com/macros/s/AKfycbzoIrtgNsQaQNbQCxv73a3CIKurUIeG8gnvnSsqgabeiy735y3GAOjU3X4iD7wUg1oQ/exec";
-
-  const container = document.getElementById("archive-list");
-
-  window.loadArchiveData = function(data) {
-
-    container.innerHTML = "";
-
-    if (!Array.isArray(data) || data.length === 0) {
-      container.textContent = "現在、大会記録はありません。";
-      return;
-    }
-
-    const years = {};
-
-    data.forEach(function(item) {
-      const year = String(item.year || "");
-
-      if (!years[year]) {
-        years[year] = [];
-      }
-
-      years[year].push(item);
-    });
-
-    Object.keys(years)
-      .sort((a, b) => Number(b) - Number(a))
-      .forEach(function(year) {
-
-        const yearBox = document.createElement("div");
-        yearBox.className = "year";
-
-        const heading = document.createElement("h2");
-        heading.textContent = year + "年度";
-        yearBox.appendChild(heading);
-
-        years[year].forEach(function(item) {
-
-          const card = document.createElement("div");
-          card.className = "tournament";
-
-          const title = document.createElement("h3");
-          title.textContent = item.title || "";
-          card.appendChild(title);
-
-          const date = document.createElement("p");
-          date.textContent = "【日時】" + (item.date || "未定");
-          card.appendChild(date);
-
-          const place = document.createElement("p");
-          place.textContent = "【場所】" + (item.place || "未定");
-          card.appendChild(place);
-
-          if (item.result) {
-
-            const link = document.createElement("a");
-            link.href = item.result;
-            link.textContent = "大会結果（PDF）";
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            link.className = "pdf-button";
-
-            card.appendChild(link);
-
-          } else {
-
-            const disabled = document.createElement("span");
-            disabled.className = "pdf-disabled";
-            disabled.textContent = "大会結果（準備中）";
-
-            card.appendChild(disabled);
-
-          }
-
-          yearBox.appendChild(card);
-
-        });
-
-        container.appendChild(yearBox);
-
-      });
-
-  };
-
-  const script = document.createElement("script");
-
-  script.src = apiUrl + "?callback=loadArchiveData";
-
-  script.onerror = function() {
-    container.textContent = "大会記録を取得できませんでした。";
-  };
-
-  document.body.appendChild(script);
-
-})();
-</script>
-    
-</body>
-</html>
+    padding
