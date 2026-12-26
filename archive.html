@@ -213,87 +213,10 @@ footer{
 
 <main class="container">
 
-<!-- ===== 2027年度 ===== -->
-
-<section class="year">
-
-<h2>2027年度</h2>
-
-<div class="tournament">
-    <h3>沖縄県少年少女空手道選手権大会</h3>
-
-    <p class="info">
-        <span class="label">【日時】</span>準備中
-    </p>
-
-    <p class="info">
-        <span class="label">【場所】</span>準備中
-    </p>
-
-    <div class="result">
-        <span class="pdf-disabled">大会結果（準備中）</span>
-    </div>
+<div id="archive-list">
+    <p>大会アーカイブを読み込んでいます...</p>
 </div>
-
-<div class="tournament">
-    <h3>沖縄県少年少女空手道選抜大会</h3>
-
-    <p class="info">
-        <span class="label">【日時】</span>準備中
-    </p>
-
-    <p class="info">
-        <span class="label">【場所】</span>準備中
-    </p>
-
-    <div class="result">
-        <span class="pdf-disabled">大会結果（準備中）</span>
-    </div>
-</div>
-
-</section>
-
-
-<!-- ===== 2026年度 ===== -->
-
-<section class="year">
-
-<h2>2026年度</h2>
-
-<div class="tournament">
-    <h3>沖縄県少年少女空手道選手権大会</h3>
-
-    <p class="info">
-        <span class="label">【日時】</span>準備中
-    </p>
-
-    <p class="info">
-        <span class="label">【場所】</span>準備中
-    </p>
-
-    <div class="result">
-        <span class="pdf-disabled">大会結果（準備中）</span>
-    </div>
-</div>
-
-<div class="tournament">
-    <h3>沖縄県少年少女空手道選抜大会</h3>
-
-    <p class="info">
-        <span class="label">【日時】</span>準備中
-    </p>
-
-    <p class="info">
-        <span class="label">【場所】</span>準備中
-    </p>
-
-    <div class="result">
-        <span class="pdf-disabled">大会結果（準備中）</span>
-    </div>
-</div>
-
-</section>
-
+    
 <div class="back">
     <a href="index.html">トップページへ戻る</a>
 </div>
@@ -303,6 +226,105 @@ footer{
 <footer>
 © Okinawa Karate Federation
 </footer>
+<script>
+(function () {
 
+  const apiUrl = "https://script.google.com/macros/s/AKfycbzoIrtgNsQaQNbQCxv73a3CIKurUIeG8gnvnSsqgabeiy735y3GAOjU3X4iD7wUg1oQ/exec";
+
+  const container = document.getElementById("archive-list");
+
+  window.loadArchiveData = function(data) {
+
+    container.innerHTML = "";
+
+    if (!Array.isArray(data) || data.length === 0) {
+      container.textContent = "現在、大会記録はありません。";
+      return;
+    }
+
+    const years = {};
+
+    data.forEach(function(item) {
+      const year = String(item.year || "");
+
+      if (!years[year]) {
+        years[year] = [];
+      }
+
+      years[year].push(item);
+    });
+
+    Object.keys(years)
+      .sort((a, b) => Number(b) - Number(a))
+      .forEach(function(year) {
+
+        const yearBox = document.createElement("div");
+        yearBox.className = "year";
+
+        const heading = document.createElement("h2");
+        heading.textContent = year + "年度";
+        yearBox.appendChild(heading);
+
+        years[year].forEach(function(item) {
+
+          const card = document.createElement("div");
+          card.className = "tournament";
+
+          const title = document.createElement("h3");
+          title.textContent = item.title || "";
+          card.appendChild(title);
+
+          const date = document.createElement("p");
+          date.textContent = "【日時】" + (item.date || "未定");
+          card.appendChild(date);
+
+          const place = document.createElement("p");
+          place.textContent = "【場所】" + (item.place || "未定");
+          card.appendChild(place);
+
+          if (item.result) {
+
+            const link = document.createElement("a");
+            link.href = item.result;
+            link.textContent = "大会結果（PDF）";
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.className = "pdf-button";
+
+            card.appendChild(link);
+
+          } else {
+
+            const disabled = document.createElement("span");
+            disabled.className = "pdf-disabled";
+            disabled.textContent = "大会結果（準備中）";
+
+            card.appendChild(disabled);
+
+          }
+
+          yearBox.appendChild(card);
+
+        });
+
+        container.appendChild(yearBox);
+
+      });
+
+  };
+
+  const script = document.createElement("script");
+
+  script.src = apiUrl + "?callback=loadArchiveData";
+
+  script.onerror = function() {
+    container.textContent = "大会記録を取得できませんでした。";
+  };
+
+  document.body.appendChild(script);
+
+})();
+</script>
+    
 </body>
 </html>
