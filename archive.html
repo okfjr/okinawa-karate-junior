@@ -6,21 +6,20 @@
 <title>大会アーカイブ</title>
 
 <style>
+*{
+    box-sizing:border-box;
+}
 
 body{
     font-family:"Yu Gothic","Hiragino Sans",sans-serif;
     background:#f4f6f9;
     margin:0;
     color:#333;
+    line-height:1.7;
 }
 
 header{
-    background:linear-gradient(
-        135deg,
-        #002b5c,
-        #00509e
-    );
-
+    background:linear-gradient(135deg,#002b5c,#00509e);
     color:white;
     text-align:center;
     padding:40px 20px;
@@ -37,126 +36,269 @@ header{
 
 header h1{
     font-size:2rem;
-    margin-bottom:10px;
+    margin:0 0 10px;
 }
 
 header p{
     color:#dbe7ff;
-}
-
-header h1{
     margin:0;
 }
 
 .container{
     width:90%;
     max-width:1000px;
-    margin:30px auto;
-}
-
-.section{
-    background:white;
-    padding:25px;
-    border-radius:10px;
-    box-shadow:0 2px 6px rgba(0,0,0,.08);
+    margin:35px auto;
 }
 
 .year{
     background:white;
     border-radius:12px;
-    padding:20px;
-    margin-bottom:20px;
+    padding:25px;
+    margin-bottom:30px;
     border-top:5px solid #00509e;
     box-shadow:0 2px 8px rgba(0,0,0,.08);
 }
 
-.year h3{
+.year h2{
     color:#002b5c;
-    border-left:5px solid #00509e;
-    padding-left:10px;
-    margin-top:0;
+    font-size:1.5rem;
+    margin:0 0 20px;
+    padding-bottom:10px;
+    border-bottom:1px solid #ddd;
 }
 
-.year ul{
-    padding-left:25px;
+.tournament{
+    background:#f8fafc;
+    border:1px solid #e0e6ed;
+    border-radius:10px;
+    padding:22px;
+    margin-bottom:18px;
 }
 
-.year li{
-    margin:8px 0;
+.tournament:last-child{
+    margin-bottom:0;
 }
 
-.year a{
-    color:#00509e;
+.tournament h3{
+    color:#002b5c;
+    font-size:1.15rem;
+    margin:0 0 15px;
+    padding-left:12px;
+    border-left:4px solid #00509e;
+}
+
+.info{
+    margin:7px 0;
+    font-size:0.95rem;
+}
+
+.label{
+    font-weight:bold;
+    color:#002b5c;
+}
+
+.result{
+    margin-top:18px;
+}
+
+.pdf-button{
+    display:inline-block;
+    background:#00509e;
+    color:white;
     text-decoration:none;
+    padding:9px 22px;
+    border-radius:6px;
+    font-weight:bold;
+    font-size:0.9rem;
+}
+
+.pdf-button:hover{
+    background:#003b78;
+}
+
+.pdf-disabled{
+    display:inline-block;
+    background:#e5e7eb;
+    color:#777;
+    padding:9px 22px;
+    border-radius:6px;
+    font-size:0.9rem;
+    font-weight:bold;
 }
 
 .back{
     text-align:center;
-    margin-top:30px;
+    margin-top:35px;
 }
 
 .back a{
+    display:inline-block;
     background:#00509e;
     color:white;
     text-decoration:none;
-    padding:10px 20px;
-    border-radius:5px;
+    padding:12px 28px;
+    border-radius:6px;
 }
 
 footer{
-    margin-top:40px;
+    margin-top:45px;
     background:#002b5c;
     color:white;
     text-align:center;
     padding:20px;
+    font-size:0.85rem;
 }
 
-</style>
+@media(max-width:600px){
 
+    header{
+        padding:30px 15px;
+    }
+
+    .logo{
+        width:180px;
+    }
+
+    header h1{
+        font-size:1.6rem;
+    }
+
+    header p{
+        font-size:0.85rem;
+    }
+
+    .container{
+        width:94%;
+        margin:20px auto;
+    }
+
+    .year{
+        padding:16px;
+    }
+
+    .year h2{
+        font-size:1.3rem;
+    }
+
+    .tournament{
+        padding:16px;
+    }
+
+    .tournament h3{
+        font-size:1rem;
+    }
+
+    .info{
+        font-size:0.9rem;
+    }
+
+    .pdf-button,
+    .pdf-disabled{
+        font-size:0.85rem;
+    }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-
     <img src="images/県連ロゴ.png"
          alt="沖縄県空手道連盟"
          class="logo">
 
     <h1>大会アーカイブ</h1>
-
-    <p>過去の大会要項・組み合わせ・大会結果</p>
-
+    <p>過去の大会結果を年度別にご覧いただけます</p>
 </header>
-    
-<div class="container">
 
-<div class="section">
+<main class="container">
 
-<div class="year">
-<h3>2027年度</h3>
+<!-- ===== 2027年度 ===== -->
 
-<ul>
-<li>準備中</li>
-</ul>
+<section class="year">
+
+<h2>2027年度</h2>
+
+<div class="tournament">
+    <h3>沖縄県少年少女空手道選手権大会</h3>
+
+    <p class="info">
+        <span class="label">【日時】</span>準備中
+    </p>
+
+    <p class="info">
+        <span class="label">【場所】</span>準備中
+    </p>
+
+    <div class="result">
+        <span class="pdf-disabled">大会結果（準備中）</span>
+    </div>
 </div>
 
-<div class="year">
-<h3>2026年度</h3>
+<div class="tournament">
+    <h3>沖縄県少年少女空手道選抜大会</h3>
 
-<ul>
-<li>準備中</li>
-</ul>
+    <p class="info">
+        <span class="label">【日時】</span>準備中
+    </p>
 
+    <p class="info">
+        <span class="label">【場所】</span>準備中
+    </p>
+
+    <div class="result">
+        <span class="pdf-disabled">大会結果（準備中）</span>
+    </div>
 </div>
-    
+
+</section>
+
+
+<!-- ===== 2026年度 ===== -->
+
+<section class="year">
+
+<h2>2026年度</h2>
+
+<div class="tournament">
+    <h3>沖縄県少年少女空手道選手権大会</h3>
+
+    <p class="info">
+        <span class="label">【日時】</span>準備中
+    </p>
+
+    <p class="info">
+        <span class="label">【場所】</span>準備中
+    </p>
+
+    <div class="result">
+        <span class="pdf-disabled">大会結果（準備中）</span>
+    </div>
 </div>
+
+<div class="tournament">
+    <h3>沖縄県少年少女空手道選抜大会</h3>
+
+    <p class="info">
+        <span class="label">【日時】</span>準備中
+    </p>
+
+    <p class="info">
+        <span class="label">【場所】</span>準備中
+    </p>
+
+    <div class="result">
+        <span class="pdf-disabled">大会結果（準備中）</span>
+    </div>
+</div>
+
+</section>
 
 <div class="back">
-<a href="index.html">トップページへ戻る</a>
+    <a href="index.html">トップページへ戻る</a>
 </div>
 
-</div>
+</main>
 
 <footer>
 © Okinawa Karate Federation
